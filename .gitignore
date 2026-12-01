@@ -1,0 +1,23 @@
+# PyTorch JIT extension build cache
+torch_extensions/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# CUDA build artifacts
+*.o
+*.obj
+*.cubin
+*.ptx
+*.fatbin
+
+# Editor and OS
+.DS_Store
+.vscode/
+.idea/
+
+# Other projects kept in this folder but tracked separately
+/Qwen 4B BF16/
