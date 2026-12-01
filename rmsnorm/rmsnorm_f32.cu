@@ -1,13 +1,3 @@
-// RMSNorm, float32. One block per row, up to 1024 threads.
-//
-// y_i = x_i * rsqrt(mean(x^2) + eps) * w_i
-//
-// Loads and stores are vectorized: each thread moves 4 floats (16 bytes)
-// per instruction, so N must be a multiple of 4 and the row must be
-// 16-byte aligned (true for any contiguous torch tensor with N % 4 == 0).
-// The shared array is sized for the maximum block size, so smaller blocks
-// are fine; the launch must use a power-of-two thread count.
-
 __global__ void rmsnorm(const float* x, const float* w, float* y, int N, float eps) {
     int row = blockIdx.x;
 
@@ -24,8 +14,6 @@ __global__ void rmsnorm(const float* x, const float* w, float* y, int N, float e
     s[threadIdx.x] = partial_sum;
     __syncthreads();
 
-    // Tree reduction. Active threads are always the first `stride` ones, so
-    // whole warps drop out together instead of diverging inside a warp.
     for (int stride = blockDim.x / 2; stride > 0; stride /= 2) {
         if (threadIdx.x < stride) {
             s[threadIdx.x] += s[threadIdx.x + stride];

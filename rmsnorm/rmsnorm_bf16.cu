@@ -1,25 +1,8 @@
-// RMSNorm, bfloat16. One block per row.
-//
-// y_i = x_i * rsqrt(mean(x^2) + eps) * w_i
-//
-// Data in memory is bf16; every value is converted to float32 on load and
-// back to bf16 on store, so the reduction and the scaling happen in float32.
-//
-// Each thread loads its packs of x once, keeps them in `cache`, and reuses
-// them when writing y, so x is read from global memory only once. For the
-// compiler to actually keep `cache` in registers the indexing must be known
-// at compile time, which is why both loops are `#pragma unroll`ed over a
-// fixed bound (MAX_PACKS) instead of striding with a runtime index.
-//
-// The launcher must guarantee the row fits:
-//     N % 8 == 0  and  N / 8 <= MAX_PACKS * blockDim.x
-// and blockDim.x must be a power of two, at most 1024.
-
 #include <cuda_bf16.h>
 
 union Pack16 {
-    float4 raw;             // 16 bytes, for one vectorized load or store
-    __nv_bfloat16 h[8];     // the same 16 bytes, read as 8 bf16 values
+    float4 raw;             
+    __nv_bfloat16 h[8];     
 };
 
 constexpr int MAX_PACKS = 4;

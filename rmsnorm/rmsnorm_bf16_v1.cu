@@ -14,9 +14,6 @@
 
 #include <cuda_bf16.h>
 
-// Only the current kernel defines this. When benchmarking this older version
-// on its own, the test passes -DMAX_PACKS=1024 so the row-length check passes
-// for every thread count.
 #ifndef MAX_PACKS
 constexpr int MAX_PACKS = 1024;
 #endif
