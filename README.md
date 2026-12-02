@@ -1,7 +1,7 @@
 # gpu-kernels
 
-Hand-written CUDA kernels, built to learn GPU performance. One kernel so far:
-RMSNorm, in float32 and bfloat16.
+Hand written CUDA kernels, built to learn GPU performance. One kernel so far:
+RMSNorm in float32 and bfloat16.
 
 ## Results
 
