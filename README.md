@@ -13,10 +13,11 @@ are in [rmsnorm/RESULTS.md](rmsnorm/RESULTS.md).
 | RMSNorm bf16, 128 threads | RTX 3090 | 82.7 us | 811 GB/s | 5% faster |
 | RMSNorm float32, 1024 threads | RTX 4090 | 149.1 us | 900 GB/s | within 1% |
 
-The 5% figure is for that one shape on that one GPU. On an RTX 4090 the
-earlier bf16 version was 5% slower than `torch.compile`, and at 1024 threads
-the 3090 bf16 kernel drops to 518 GB/s because half the threads have no data
-to load. Bandwidths from the two cards are not comparable with each other.
+The 5% figure is for that one shape on that one GPU. On an RTX 4090 the same
+bf16 kernel is about 5% slower than `torch.compile` (79.0 us against 75.5 us
+at 512 threads, 1 December 2026). At 1024 threads the 3090 bf16 kernel drops
+to 518 GB/s because half the threads have no data to load. Bandwidths from
+the two cards are not comparable with each other.
 
 ## Run it
 
